@@ -1,17 +1,59 @@
-# MANIFEST.yaml —— 机器可读全量索引（供 agent 一次性加载）
-#
-# 【模板说明】本文件应由脚本从各文档 frontmatter 自动抽取生成，请勿手工维护。
-# 下面是占位示例，仅演示字段结构；接入生成脚本后整体覆盖本文件。
+# MANIFEST.yaml —— 由 scripts/gen_manifest.py 自动生成，请勿手工编辑。
 version: 1
-generated_at: <YYYY-MM-DD>          # 由脚本写入生成时间
+generated_at: 2026-05-24
 files:
-  - path: domain/<scenario>/overview.md
-    title: <场景概述标题>
-    tags: [<tag1>, <tag2>]
-    status: draft                   # draft | stable | baseline | deprecated
-    summary: <一句话摘要：本文描述什么>
+  - path: decisions/0001-example-decision.md
+    title: "0001. 采用 docs 渐进式披露文档体系"
+    tags: [adr, docs]
+    status: accepted
+    summary: "示例 ADR（占位，演示编号与结构）。落地真实决策时替换本文内容。"
+  - path: engineering/build-deploy/overview.md
+    title: "构建与部署"
+    tags: [engineering, build, deploy]
+    status: draft
+    summary: "一句话：本仓库怎么构建、怎么部署。（填好后删除本引用块）"
   - path: playbooks/add-api/restful.md
-    title: 新增 RESTful 接口
+    title: "新增 RESTful 接口"
     tags: [api, playbook]
     status: draft
-    summary: 从注册路由到补测试的完整套路
+    summary: "一句话：从零新增一个 RESTful 接口的标准步骤。（填好后删除本引用块）"
+  - path: playbooks/config-adaptation/overview.md
+    title: "配置适配套路"
+    tags: [config, playbook]
+    status: draft
+    summary: "一句话：新增 / 适配一项配置的标准步骤。（填好后删除本引用块）"
+  - path: rules/code-review.md
+    title: "代码评审规范"
+    tags: [rules, review]
+    status: draft
+    summary: "一句话：评审的门槛、清单与流程。（填好后删除本引用块）"
+  - path: rules/coding-style.md
+    title: "编码风格"
+    tags: [rules, coding-style]
+    status: draft
+    summary: "一句话：本仓库统一的编码风格底线。（填好后删除本引用块）"
+  - path: rules/commit-message.md
+    title: "提交信息规范"
+    tags: [rules, git, commit]
+    status: draft
+    summary: "一句话：统一的 commit message 格式。（填好后删除本引用块）"
+  - path: rules/git-workflow.md
+    title: "git 协作流程"
+    tags: [rules, git]
+    status: draft
+    summary: "一句话：分支、合并、发布的统一流程。（填好后删除本引用块）"
+  - path: rules/naming.md
+    title: "命名规范"
+    tags: [rules, naming]
+    status: draft
+    summary: "一句话：统一各类标识符的命名约定。（填好后删除本引用块）"
+  - path: rules/security.md
+    title: "安全规范"
+    tags: [rules, security]
+    status: draft
+    summary: "一句话：开发必须遵守的安全底线。（填好后删除本引用块）"
+  - path: rules/testing.md
+    title: "测试规范"
+    tags: [rules, testing]
+    status: draft
+    summary: "一句话：测试分层、门槛与运行方式。（填好后删除本引用块）"

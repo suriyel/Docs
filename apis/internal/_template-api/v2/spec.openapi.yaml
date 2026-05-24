@@ -1,18 +1,70 @@
-# <api> v2 接口契约（OpenAPI 最小骨架·模板）
-# 当前生效版本。
+# <api> v2 接口契约（OpenAPI 骨架·模板）
+# 当前生效版本。复制本目录为 <api>/ 后按实际替换 <...>，删除示例注释。
 openapi: 3.0.3
 info:
   title: <api> API
   version: "2.0"
   description: <一句话：本 API 做什么>
+servers:
+  - url: https://<host>/<api>          # 例：https://api.internal/orders
 paths:
   /<resource>:
     get:
-      summary: <用途>
-      parameters: []
+      summary: <用途>                   # 例：分页查询资源列表
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, default: 20 }
       responses:
         "200":
           description: <说明>
-        "4XX":
-          description: <错误说明>
-# components / schemas 按需补充
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<Resource>List" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      summary: <创建资源>
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/<Resource>Create" }
+      responses:
+        "201":
+          description: 已创建
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<Resource>" }
+        "409": { $ref: "#/components/responses/Conflict" }
+components:
+  schemas:
+    <Resource>:
+      type: object
+      properties:
+        id: { type: string }
+        # <按需补充字段>
+    <Resource>Create:
+      type: object
+      required: [<必填字段>]
+      properties:
+        # <入参字段>
+    <Resource>List:
+      type: object
+      properties:
+        total: { type: integer }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/<Resource>" }
+    Error:
+      type: object
+      properties:
+        code: { type: string }          # 例：INVALID_PARAM
+        message: { type: string }
+  responses:
+    BadRequest:   { description: 参数非法,   content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unauthorized: { description: 未认证/无权, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Conflict:     { description: 资源冲突,   content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

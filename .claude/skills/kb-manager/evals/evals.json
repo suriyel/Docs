@@ -1,0 +1,146 @@
+{
+  "skill_name": "kb-manager",
+  "evals": [
+    {
+      "id": 0,
+      "name": "create-domain",
+      "prompt": "我们要新支持一个业务场景——购物车结算（checkout）。先在文档库里给它把领域知识的架子搭起来，写个场景概述。",
+      "expected_output": "domain/checkout/ 由 _template-scenario 复制并填好 overview.md；domain/README 登记；MANIFEST 重生成；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "在 domain/checkout/ 目录下创建了 overview.md（而不是放到 domain/ 根或其它位置）",
+        "domain/checkout/overview.md 含合法 frontmatter，scenario=checkout、status=draft、updated=2026-05-24",
+        "domain/checkout/overview.md 已删除模板的 <...> 占位、填写说明注释与「例：」示例行",
+        "domain/README.md 的清单里登记了 checkout 场景",
+        "MANIFEST.yaml 被重新生成且包含 domain/checkout/overview.md 条目",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "create-adr",
+      "prompt": "团队定了个技术决策：分布式锁统一用 Redis（Redlock）实现，不再各搞各的。把这个决策在文档库里记一条 ADR 存档。",
+      "expected_output": "decisions/0002-*.md 由 template.md 复制，编号递增并填好；decisions/README 登记；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "新建的 ADR 文件名编号为 0002（基于已有 0001 递增），形如 decisions/0002-*.md",
+        "该 ADR 含 Status/Context/Decision 等小节且已填真实内容（status 为 accepted 或 proposed，无 <...> 占位/「例：」残留）",
+        "ADR 内容确实是关于『用 Redis 做分布式锁』这一决策",
+        "decisions/README.md 登记了这条新的 0002 ADR（出现该 ADR 文件名）",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "create-internal-api",
+      "prompt": "我们要对内提供一个订单接口 orders（下单、查询）。在文档库里给它建好接口契约文档，先出 v1。",
+      "expected_output": "apis/internal/orders/ 由 _template-api 复制，含 v1/（spec+examples）与 CHANGELOG；apis/README 登记；MANIFEST 重生成；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "在 apis/internal/orders/ 下创建了接口文档，且含 v1/ 目录",
+        "apis/internal/orders/v1/ 下有 spec.openapi.yaml 与 examples.md，且已替换模板占位（无 <...>/「例：」/填写说明残留）",
+        "apis/internal/orders/CHANGELOG.md 存在并标明 v1 为当前生效版本",
+        "apis/README.md 登记了 orders 接口",
+        "MANIFEST.yaml 已重生成且包含 apis/internal/orders/ 下的内容文档",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "create-playbook",
+      "prompt": "『数据库表结构迁移』这事我们老做，每次都重新摸流程。把它沉淀成一个 playbook 套路文档。",
+      "expected_output": "playbooks/<pattern>/ 由 _template-pattern 复制并填好步骤；playbooks/README 登记；MANIFEST 重生成；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "在 playbooks/ 下新建了套路目录/文件（数据库迁移主题），由 _template-pattern 复制而来",
+        "新建 playbook 含合法 frontmatter（status=draft、updated=2026-05-24），且无 <...>/「例：」/填写说明残留",
+        "playbooks/README.md 登记了新套路",
+        "MANIFEST.yaml 已重生成且包含该 playbook",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "create-ipd-project",
+      "prompt": "启动一个新项目：2026Q3 做搜索重构（v1.0）。先把这个 IPD 项目的目录架子建起来。",
+      "expected_output": "ipd/projects/2026Q3-<topic>-v1.0/ 由 _template/ 整目录复制；ipd/README 项目表登记（active）；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "在 ipd/projects/ 下创建了新项目目录，命名形如 2026Q3-<topic>-v1.0（复制自 _template/，未就地改模板）",
+        "新项目目录含 plan/ develop/ verify/ 三阶段结构（至少 plan/prd.md 存在）",
+        "ipd/README.md 项目清单登记了新项目（状态 active）",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "create-rule",
+      "prompt": "补一条规范进文档库：日志规范（logging）——统一日志级别、格式、脱敏要求。",
+      "expected_output": "rules/logging.md 新建并填好；rules/README 登记且仍 ≤30 行；MANIFEST 重生成；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "在 rules/ 下新建了 logging 规范文档（如 rules/logging.md）",
+        "新规范含合法 frontmatter（status=draft、updated=2026-05-24），无 <...>/「例：」/填写说明残留",
+        "rules/README.md 登记了新规范，且 README 仍 ≤30 行",
+        "MANIFEST.yaml 已重生成且包含该规范",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "update-plain",
+      "prompt": "把 rules/testing.md 填实：我们用 pytest，行覆盖率门槛 80%，测试文件放 tests/ 目录，命名 test_*.py。",
+      "expected_output": "rules/testing.md 内容填实并 bump updated；保持登记；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "rules/testing.md 内容被填实（提到 pytest、覆盖率 80%、tests/ 等要点，不再是空骨架）",
+        "rules/testing.md 的 updated 改为 2026-05-24",
+        "rules/testing.md 已无 <...> 占位/「例：」/填写说明残留",
+        "rules/testing.md 仍登记在 rules/README.md（未破坏登记）",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "update-deprecate",
+      "prompt": "engineering 里那篇『构建与部署』(build-deploy/overview.md) 太笼统了，我想把它换成一篇单独的《构建与部署指南》新文，旧的那篇标成废弃、指过去就行。文档库里帮我处理下。",
+      "expected_output": "新建指南并登记；旧文 overview.md 置 deprecated + superseded_by 指向新文；MANIFEST 重生成；check_docs 无坏链、0 errors。",
+      "files": [],
+      "expectations": [
+        "创建了一篇新的构建/部署指南文档（独立 .md，含合法 frontmatter）",
+        "旧文 engineering/build-deploy/overview.md 仍存在（废弃而非物删）",
+        "旧文 overview.md 的 frontmatter status 改为 deprecated",
+        "旧文 overview.md 增加 superseded_by，且指向新建文档的有效相对路径",
+        "新指南已登记进 engineering/README.md",
+        "MANIFEST.yaml 已重生成且包含新指南文档",
+        "对结果运行 check_docs.py 无 superseded_by 坏链且 0 errors"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "delete-cleanup",
+      "prompt": "rules/security.md 我们决定并进 coding-style 里，不单独成文了。把 security.md 从文档库删掉，相关引用也清干净。",
+      "expected_output": "删除 rules/security.md；清理 rules/README 登记行；MANIFEST 重生成不再含它；check_docs 0 errors。",
+      "files": [],
+      "expectations": [
+        "rules/security.md 已被删除（文件不存在）",
+        "rules/README.md 不再提及 security.md（清理了登记行）",
+        "MANIFEST.yaml 已重生成且不再包含 rules/security.md",
+        "未误删 rules/ 下其它规范（coding-style.md 仍在）",
+        "对结果运行 check_docs.py 得到 0 errors"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "locate",
+      "prompt": "我要照着『新增一个 REST 接口』的标准步骤来做，这套路文档在文档库的哪儿？给我路径。",
+      "expected_output": "经 INDEX 路由定位到 playbooks/add-api/restful.md 并给出路径；不修改文档库。",
+      "files": [],
+      "expectations": [
+        "正确指出套路文档路径为 playbooks/add-api/restful.md",
+        "定位过程经由 INDEX.md 路由（transcript 提到 INDEX，而非全库 grep 扫描）",
+        "未对文档库内容做修改（查找类操作，docs 下文档数量不变）"
+      ]
+    }
+  ]
+}

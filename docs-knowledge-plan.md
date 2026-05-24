@@ -87,7 +87,7 @@ docs/
     └── build-deploy/
 ```
 
-> **`ipd/projects/<...>/develop/api-spec/` vs `apis/`**：前者是项目期评审稿，后者是当前生效契约。项目验收后接口稳定，沉淀进 `apis/<api>/vN/`。
+> **`ipd/projects/<...>/develop/api-spec/` vs `apis/`**：前者是项目期接口规格，后者是当前生效契约。项目验收后接口稳定，沉淀进 `apis/<api>/vN/`。
 
 ---
 

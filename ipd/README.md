@@ -13,7 +13,7 @@
 
 ## 项目内结构（IPD 三阶段）
 - `plan/`    prd.md / sdd.md / test-strategy.md
-- `develop/` ar/（架构评审）+ api-spec/（项目期接口评审稿）
+- `develop/` ar/（需求与特性规格）+ api-spec/（项目期接口规格）
 - `verify/`  system / performance / reliability 测试报告
 
-> 注：`develop/api-spec/` 是项目期评审稿；验收稳定后沉淀进 `../apis/<api>/vN/`。
+> 注：`develop/api-spec/` 是项目期接口规格；验收稳定后沉淀进 `../apis/<api>/vN/`。

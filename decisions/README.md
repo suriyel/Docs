@@ -2,8 +2,9 @@
 
 > 架构决策记录（ADR），按时间线编号。重构或质疑现状前，先看「为什么这么决定」。
 
-- template.md              ADR 模板（新建决策时复制）
-- NNNN-<short-title>.md    具体决策，编号递增（0001-、0002- ...）
+- template.md                 ADR 模板（新建决策时复制）
+- 0001-example-decision.md    示例 ADR（占位）
+- NNNN-<short-title>.md       具体决策，编号递增（0002-、0003- ...）
 
 ## 约定
 - 新决策：复制 template.md → 下一个编号 NNNN-<短标题>.md

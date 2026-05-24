@@ -22,7 +22,7 @@ updated: <YYYY-MM-DD>
 
 ## 阶段产物
 - plan/    需求与设计
-- develop/ 架构评审与接口评审稿
+- develop/ 需求特性规格与接口规格
 - verify/  验证报告
 
 ## 关联
