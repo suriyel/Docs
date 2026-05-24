@@ -1,0 +1,17 @@
+# MANIFEST.yaml —— 机器可读全量索引（供 agent 一次性加载）
+#
+# 【模板说明】本文件应由脚本从各文档 frontmatter 自动抽取生成，请勿手工维护。
+# 下面是占位示例，仅演示字段结构；接入生成脚本后整体覆盖本文件。
+version: 1
+generated_at: <YYYY-MM-DD>          # 由脚本写入生成时间
+files:
+  - path: domain/<scenario>/overview.md
+    title: <场景概述标题>
+    tags: [<tag1>, <tag2>]
+    status: draft                   # draft | stable | baseline | deprecated
+    summary: <一句话摘要：本文描述什么>
+  - path: playbooks/add-api/restful.md
+    title: 新增 RESTful 接口
+    tags: [api, playbook]
+    status: draft
+    summary: 从注册路由到补测试的完整套路

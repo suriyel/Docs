@@ -1,0 +1,15 @@
+# <api> v1 接口契约（OpenAPI 最小骨架·模板）
+# 兼容期版本：仅维护，不加新特性。
+openapi: 3.0.3
+info:
+  title: <api> API
+  version: "1.0"
+  description: <一句话：本 API 做什么>
+paths:
+  /<resource>:
+    get:
+      summary: <用途>
+      responses:
+        "200":
+          description: <说明>
+# components / schemas 按需补充

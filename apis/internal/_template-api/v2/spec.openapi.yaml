@@ -1,0 +1,18 @@
+# <api> v2 接口契约（OpenAPI 最小骨架·模板）
+# 当前生效版本。
+openapi: 3.0.3
+info:
+  title: <api> API
+  version: "2.0"
+  description: <一句话：本 API 做什么>
+paths:
+  /<resource>:
+    get:
+      summary: <用途>
+      parameters: []
+      responses:
+        "200":
+          description: <说明>
+        "4XX":
+          description: <错误说明>
+# components / schemas 按需补充
