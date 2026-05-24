@@ -1,0 +1,204 @@
+# sites v2 接口契约（OpenAPI）
+# 当前生效版本。
+openapi: 3.0.3
+info:
+  title: RAN 站点与小区管理 API
+  version: "2.0"
+  description: >-
+    管理规划工程下的基站站点与小区无线参数（频段/PCI/方位角/下倾角/发射功率）。
+    v2 相对 v1：分页改 cursor；freq 改名 band（3GPP 频段号）；downtilt_deg 拆为电下倾 e_tilt_deg
+    与机械下倾 m_tilt_deg；新增批量导入 /sites:batchImport。
+servers:
+  - url: https://api.internal.rannet/planning/sites
+paths:
+  /sites:
+    get:
+      summary: 游标分页查询站点列表（cursor 分页）
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema: { type: string }
+        - name: cursor
+          in: query
+          description: 上一页返回的 next_cursor；首页不传
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+      responses:
+        "200":
+          description: 站点游标分页列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SiteList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      summary: 创建站点（含小区）
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SiteCreate" }
+      responses:
+        "201":
+          description: 已创建
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Site" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /sites/{site_id}:
+    get:
+      summary: 查询单个站点详情
+      parameters:
+        - name: site_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 站点详情
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Site" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    put:
+      summary: 更新站点/小区参数
+      parameters:
+        - name: site_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SiteCreate" }
+      responses:
+        "200":
+          description: 已更新
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Site" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      summary: 删除站点
+      parameters:
+        - name: site_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: 已删除 }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /sites:batchImport:
+    post:
+      summary: 批量导入站点（含小区），支持部分成功
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BatchImportRequest" }
+      responses:
+        "200":
+          description: 批量导入结果（部分成功时仍返回 200，逐条给出状态）
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BatchImportResult" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "429": { $ref: "#/components/responses/TooManyRequests" }
+components:
+  schemas:
+    Cell:
+      type: object
+      description: 小区无线参数（v2）
+      properties:
+        cell_id: { type: string, example: "cell_0001A" }
+        band:
+          type: string
+          description: 3GPP 频段号（v1 字段名 freq，为自由字符串）
+          example: "n78"
+        pci: { type: integer, minimum: 0, maximum: 1007, example: 123 }
+        azimuth_deg: { type: number, minimum: 0, maximum: 360, example: 120 }
+        e_tilt_deg:
+          type: number
+          description: 电下倾角（度）。v1 的 downtilt_deg 迁移到此字段
+          example: 6
+        m_tilt_deg:
+          type: number
+          description: 机械下倾角（度）。v1 无此字段，默认 0
+          default: 0
+          example: 2
+        tx_power_dbm: { type: number, description: 发射功率(dBm), example: 43.0 }
+    Site:
+      type: object
+      properties:
+        site_id: { type: string, example: "site_00001" }
+        project_id: { type: string, example: "proj_000123" }
+        name: { type: string, example: "南山科技园-01" }
+        longitude: { type: number, example: 113.9456 }
+        latitude: { type: number, example: 22.5412 }
+        cells:
+          type: array
+          items: { $ref: "#/components/schemas/Cell" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SiteCreate:
+      type: object
+      required: [project_id, name, longitude, latitude]
+      properties:
+        project_id: { type: string }
+        name: { type: string }
+        longitude: { type: number }
+        latitude: { type: number }
+        cells:
+          type: array
+          items: { $ref: "#/components/schemas/Cell" }
+    BatchImportRequest:
+      type: object
+      required: [project_id, sites]
+      properties:
+        project_id: { type: string }
+        sites:
+          type: array
+          minItems: 1
+          maxItems: 1000
+          items: { $ref: "#/components/schemas/SiteCreate" }
+    BatchImportResult:
+      type: object
+      properties:
+        succeeded: { type: integer, example: 2 }
+        failed: { type: integer, example: 1 }
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              index: { type: integer, description: 在请求 sites 数组中的下标 }
+              status: { type: string, enum: [created, failed] }
+              site_id: { type: string, nullable: true }
+              error: { type: string, nullable: true }
+    SiteList:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Site" }
+        next_cursor:
+          type: string
+          nullable: true
+          description: 下一页游标；为 null 表示已到末页
+          example: "eyJvZmZzZXQiOjIwfQ=="
+    Error:
+      type: object
+      properties:
+        code: { type: string, example: "INVALID_PARAM" }
+        message: { type: string }
+  responses:
+    BadRequest:       { description: 参数非法,     content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unauthorized:     { description: 未认证/无权,   content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    NotFound:         { description: 资源不存在,    content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Conflict:         { description: 资源冲突,      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    TooManyRequests:  { description: 触发限流,      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

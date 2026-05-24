@@ -1,0 +1,295 @@
+# submissions v2 接口契约（OpenAPI）
+# 当前生效版本。
+openapi: 3.0.3
+info:
+  title: RAN 规划成果提交单 API
+  version: "2.0"
+  description: >-
+    管理规划成果提交单（Submission）：基于规划工程创建提交单，进入审批流（审批/驳回/撤回），
+    通过后冻结基线并发布版本号（published_version）。v2 相对 v1：状态改为英文 7 态枚举
+    (DRAFT/SUBMITTED/UNDER_REVIEW/APPROVED/REJECTED/PUBLISHED/WITHDRAWN)；分页改 cursor；
+    审批/驳回拆分为独立端点；新增撤回与批量审批。
+servers:
+  - url: https://api.internal.rannet/planning/submissions
+paths:
+  /submissions:
+    get:
+      summary: 游标分页查询提交单列表（cursor 分页）
+      parameters:
+        - name: cursor
+          in: query
+          description: 上一页返回的 next_cursor；首页不传
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+        - name: status
+          in: query
+          description: 按状态过滤（英文枚举）
+          schema: { $ref: "#/components/schemas/SubmissionStatus" }
+        - name: project_id
+          in: query
+          description: 按规划工程过滤
+          schema: { type: string }
+        - name: submitter
+          in: query
+          description: 按提交人过滤
+          schema: { type: string }
+      responses:
+        "200":
+          description: 提交单游标分页列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubmissionList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      summary: 基于规划工程创建提交单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SubmissionCreate" }
+      responses:
+        "201":
+          description: 已创建，进入 SUBMITTED 状态
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/UnprocessableEntity" }
+  /submissions/{submission_id}:
+    get:
+      summary: 查询提交单详情（含审批记录与基线版本号）
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 提交单详情
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /submissions/{submission_id}/approve:
+    post:
+      summary: 审批通过提交单
+      description: 末位审批人通过后冻结基线，状态置为 PUBLISHED 并返回 published_version。
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ApproveRequest" }
+      responses:
+        "200":
+          description: 审批通过，返回更新后的提交单
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /submissions/{submission_id}/reject:
+    post:
+      summary: 审批驳回提交单（须带审批意见）
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/RejectRequest" }
+      responses:
+        "200":
+          description: 已驳回，返回更新后的提交单
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+        "422": { $ref: "#/components/responses/UnprocessableEntity" }
+  /submissions/{submission_id}/withdraw:
+    post:
+      summary: 提交人撤回提交单
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WithdrawRequest" }
+      responses:
+        "200":
+          description: 已撤回，状态置为 WITHDRAWN，返回更新后的提交单
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /submissions:batchApprove:
+    post:
+      summary: 批量审批通过提交单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BatchApproveRequest" }
+      responses:
+        "200":
+          description: 批量审批结果
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BatchApproveResult" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+components:
+  schemas:
+    SubmissionStatus:
+      type: string
+      description: >-
+        提交单状态（v2 英文 7 态枚举）。DRAFT 草稿；SUBMITTED 已提交待审批；
+        UNDER_REVIEW 审批中（部分审批人已表态）；APPROVED 审批通过待发布；
+        REJECTED 已驳回；PUBLISHED 已发布并冻结基线；WITHDRAWN 已撤回。
+      enum: [DRAFT, SUBMITTED, UNDER_REVIEW, APPROVED, REJECTED, PUBLISHED, WITHDRAWN]
+      example: "SUBMITTED"
+    Submission:
+      type: object
+      properties:
+        submission_id: { type: string, example: "sub_000777" }
+        project_id: { type: string, description: 关联的规划工程, example: "proj_000123" }
+        title: { type: string, example: "深圳南山外场试点-初版规划提交" }
+        remark: { type: string, description: 提交备注, example: "完成 RF 参数与邻区规划，待审批" }
+        status: { $ref: "#/components/schemas/SubmissionStatus" }
+        submitter: { type: string, description: 提交人工号/账号, example: "u_zhangsan" }
+        reviewers:
+          type: array
+          description: 指定审批人列表
+          items: { type: string }
+          example: ["u_lisi", "u_wangwu"]
+        review_records:
+          type: array
+          description: 审批记录（按时间正序）
+          items: { $ref: "#/components/schemas/ReviewRecord" }
+        published_version:
+          type: string
+          nullable: true
+          description: 通过后冻结的基线版本号；未发布时为 null
+          example: "baseline-2026.03-007"
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SubmissionCreate:
+      type: object
+      required: [project_id, title]
+      properties:
+        project_id: { type: string, description: 用于创建提交单的规划工程 ID }
+        title: { type: string }
+        remark: { type: string, description: 提交备注（可选） }
+        reviewers:
+          type: array
+          description: 指定审批人（可选，缺省按区域默认审批人）
+          items: { type: string }
+    ReviewAction:
+      type: object
+      description: 审批动作记录的载体；approve/reject 端点分别使用 ApproveRequest/RejectRequest，本结构保留以对齐 review_records 语义。
+      required: [action]
+      properties:
+        action:
+          type: string
+          enum: [APPROVE, REJECT]
+          example: "APPROVE"
+        comment:
+          type: string
+          description: 审批意见（REJECT 时必填）
+          example: "邻区漏配，请补充后重新提交"
+    ApproveRequest:
+      type: object
+      properties:
+        comment: { type: string, description: 通过意见（可选）, example: "RF 参数与邻区复核无误，准予通过" }
+    RejectRequest:
+      type: object
+      required: [comment]
+      properties:
+        comment: { type: string, description: 驳回意见（必填）, example: "邻区漏配，请补充后重新提交" }
+    WithdrawRequest:
+      type: object
+      properties:
+        reason: { type: string, description: 撤回原因（可选）, example: "发现站点高度数据有误，撤回修正" }
+    ReviewRecord:
+      type: object
+      properties:
+        reviewer: { type: string, example: "u_lisi" }
+        action:
+          type: string
+          enum: [APPROVE, REJECT]
+          example: "APPROVE"
+        comment: { type: string, example: "RF 参数合理，准予通过" }
+        reviewed_at: { type: string, format: date-time }
+    BatchApproveRequest:
+      type: object
+      required: [submission_ids]
+      properties:
+        submission_ids:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 200
+        comment: { type: string, description: 统一通过意见（可选） }
+    BatchApproveResult:
+      type: object
+      properties:
+        approved:
+          type: array
+          description: 成功通过的提交单 ID
+          items: { type: string }
+        skipped:
+          type: array
+          description: 因状态不允许而跳过的提交单及原因
+          items:
+            type: object
+            properties:
+              submission_id: { type: string }
+              reason: { type: string, example: "current status WITHDRAWN cannot be approved" }
+        not_found:
+          type: array
+          items: { type: string }
+    SubmissionList:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Submission" }
+        next_cursor:
+          type: string
+          nullable: true
+          description: 下一页游标；为 null 表示已到末页
+          example: "eyJvZmZzZXQiOjIwfQ=="
+    Error:
+      type: object
+      properties:
+        code: { type: string, example: "INVALID_PARAM" }
+        message: { type: string }
+  responses:
+    BadRequest:            { description: 参数非法,             content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unauthorized:          { description: 未认证/无权,           content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    NotFound:              { description: 资源不存在,            content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Conflict:              { description: 状态冲突/资源冲突,      content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    UnprocessableEntity:   { description: 业务校验失败,          content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

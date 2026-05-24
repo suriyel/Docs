@@ -1,0 +1,509 @@
+# MANIFEST.yaml —— 由 scripts/gen_manifest.py 自动生成，请勿手工编辑。
+version: 1
+generated_at: 2026-05-24
+files:
+  - path: algorithms/coverage-prediction/best-server.md
+    title: "最佳服务小区判定"
+    tags: [algorithm, coverage-prediction]
+    status: stable
+    summary: ""
+  - path: algorithms/coverage-prediction/overview.md
+    title: "覆盖预测 算法概述"
+    tags: [algorithm, coverage-prediction]
+    status: stable
+    summary: ""
+  - path: algorithms/coverage-prediction/rasterization.md
+    title: "栅格化预测流程"
+    tags: [algorithm, coverage-prediction]
+    status: stable
+    summary: ""
+  - path: algorithms/coverage-prediction/rsrp-computation.md
+    title: "RSRP 逐栅格计算"
+    tags: [algorithm, coverage-prediction]
+    status: stable
+    summary: ""
+  - path: algorithms/coverage-prediction/sinr-interference.md
+    title: "SINR 与干扰矩阵计算"
+    tags: [algorithm, coverage-prediction]
+    status: stable
+    summary: ""
+  - path: algorithms/propagation-model/cost231-hata.md
+    title: "COST231-Hata 路径损耗模型"
+    tags: [algorithm, propagation-model]
+    status: stable
+    summary: ""
+  - path: algorithms/propagation-model/model-calibration.md
+    title: "传播模型校正（CW 路测最小二乘拟合）"
+    tags: [algorithm, propagation-model]
+    status: stable
+    summary: ""
+  - path: algorithms/propagation-model/okumura-hata.md
+    title: "Okumura-Hata 路径损耗模型"
+    tags: [algorithm, propagation-model]
+    status: stable
+    summary: ""
+  - path: algorithms/propagation-model/overview.md
+    title: "传播模型 算法概述"
+    tags: [algorithm, propagation-model]
+    status: stable
+    summary: ""
+  - path: algorithms/propagation-model/ray-tracing.md
+    title: "射线追踪确定性传播模型"
+    tags: [algorithm, propagation-model]
+    status: stable
+    summary: ""
+  - path: algorithms/resource-assignment/frequency-assignment.md
+    title: "频率分配与 PCI 复用"
+    tags: [algorithm, resource-assignment]
+    status: stable
+    summary: ""
+  - path: algorithms/resource-assignment/neighbor-generation.md
+    title: "邻区自动生成"
+    tags: [algorithm, resource-assignment]
+    status: stable
+    summary: ""
+  - path: algorithms/resource-assignment/overview.md
+    title: "资源分配 算法概述"
+    tags: [algorithm, resource-assignment]
+    status: stable
+    summary: ""
+  - path: algorithms/resource-assignment/pci-assignment.md
+    title: "PCI 分配（图着色）"
+    tags: [algorithm, resource-assignment]
+    status: stable
+    summary: ""
+  - path: apis/external/dem-terrain/examples.md
+    title: "DEM 地形高程数据服务调用示例"
+    tags: [api, external, dem-terrain]
+    status: stable
+    summary: ""
+  - path: apis/external/dem-terrain/usage.md
+    title: "DEM 地形高程数据服务使用说明"
+    tags: [api, external, dem-terrain]
+    status: stable
+    summary: "一句话：传播模型所需的地形高程由第三方 DEM 服务 TerraDEM 提供，本文说明我方如何查询高程、批量下载切片及分辨率选型。"
+  - path: apis/external/map-tile/examples.md
+    title: "MapTile 地图瓦片服务调用示例"
+    tags: [api, external, map-tile]
+    status: stable
+    summary: ""
+  - path: apis/external/map-tile/usage.md
+    title: "MapTile 地图瓦片服务使用说明"
+    tags: [api, external, map-tile]
+    status: stable
+    summary: "一句话：RAN 规划平台地图底图与栅格瓦片由第三方瓦片服务 MapTile 提供，本文从我方调用方视角说明接入、坐标系与配额约束。"
+  - path: apis/external/omc-import/examples.md
+    title: "OMC 工参导入接口调用示例"
+    tags: [api, external, omc-import]
+    status: stable
+    summary: ""
+  - path: apis/external/omc-import/usage.md
+    title: "OMC 工参导入接口使用说明"
+    tags: [api, external, omc-import]
+    status: stable
+    summary: "一句话：现网站点/小区工参由网管系统（OMC）经标准接口拉取入库，本文说明鉴权、增量同步与字段映射。"
+  - path: apis/internal/coverage-prediction/v1/examples.md
+    title: "coverage-prediction v1 调用示例"
+    tags: [api, example]
+    status: deprecated
+    summary: "兼容期版本示例，仅供存量调用方参考；新接入请用 v2。v1 将于 2026-09-01 下线。"
+  - path: apis/internal/coverage-prediction/v2/examples.md
+    title: "coverage-prediction v2 调用示例"
+    tags: [api, example]
+    status: stable
+    summary: "当前生效版本，新接入用本版。"
+  - path: apis/internal/projects/v1/examples.md
+    title: "projects v1 调用示例"
+    tags: [api, example]
+    status: deprecated
+    summary: "兼容期版本示例，仅供存量调用方参考；新接入请用 v2。v1 将于 2026-09-01 下线。"
+  - path: apis/internal/projects/v2/examples.md
+    title: "projects v2 调用示例"
+    tags: [api, example]
+    status: stable
+    summary: "当前生效版本，新接入用本版。"
+  - path: apis/internal/sites/v1/examples.md
+    title: "sites v1 调用示例"
+    tags: [api, example]
+    status: deprecated
+    summary: "兼容期版本示例，仅供存量调用方参考；新接入请用 v2。v1 将于 2026-09-01 下线。"
+  - path: apis/internal/sites/v2/examples.md
+    title: "sites v2 调用示例"
+    tags: [api, example]
+    status: stable
+    summary: "当前生效版本，新接入用本版。"
+  - path: apis/internal/submissions/v1/examples.md
+    title: "submissions v1 调用示例"
+    tags: [api, example]
+    status: deprecated
+    summary: "兼容期版本示例，仅供存量调用方参考；新接入请用 v2。v1 将于 2026-12-01 下线。"
+  - path: apis/internal/submissions/v2/examples.md
+    title: "submissions v2 调用示例"
+    tags: [api, example]
+    status: stable
+    summary: "当前生效版本，新接入用本版。覆盖创建/查询/审批/驳回/撤回全流程。"
+  - path: architecture/constraints/compute-data-volume.md
+    title: "大数据量计算分块边界约束"
+    tags: [architecture, constraint]
+    status: stable
+    summary: "一句话：大范围覆盖计算必须按地理网格分块并行，单块规模、单作业总量、单分区内存、Driver 回拉数据均有硬上限，禁止整幅大栅格单机/单 task 计算或回拉 Driver。"
+  - path: architecture/constraints/coordinate-system.md
+    title: "坐标系与投影统一约束"
+    tags: [architecture, constraint]
+    status: stable
+    summary: "一句话：全平台存储一律 WGS84 经纬度（EPSG:4326），所有按米的几何/覆盖计算一律先投影到目标 UTM 带（米制），坐标系信息必须随数据显式携带，禁止隐式假设。"
+  - path: architecture/constraints/data-isolation.md
+    title: "工程与租户数据隔离约束"
+    tags: [architecture, constraint]
+    status: stable
+    summary: "一句话：所有数据按「租户 + 工程」双层隔离，每次数据访问必须携带并校验租户/工程上下文，存储 key/路径/分区强制带前缀，禁止任何跨租户读写与无上下文的全局查询。"
+  - path: architecture/constraints/raster-resolution.md
+    title: "栅格分辨率与精度统一约束"
+    tags: [architecture, constraint]
+    status: stable
+    summary: "一句话：参与同一次覆盖计算的所有栅格（DEM、地物、输出覆盖）必须分辨率一致、网格对齐、数据类型与 NoData 规范统一，禁止不同分辨率栅格隐式重采样混算。"
+  - path: architecture/constraints/unit-convention.md
+    title: "物理量单位与量纲约束"
+    tags: [architecture, constraint]
+    status: stable
+    summary: "一句话：全平台物理量采用统一标准单位（功率/场强 dBm、增益/损耗 dB、频率 MHz、距离/高度 m、角度 度），存储与接口字段必须标注单位，禁止隐式单位与 dB/线性混算。"
+  - path: architecture/third-party-usage/gdal.md
+    title: "GDAL 封装与使用约束"
+    tags: [architecture, third-party, gdal]
+    status: stable
+    summary: "一句话：GDAL/OGR 是平台所有栅格（DEM、地物、覆盖结果）与地理矢量的统一读写与重投影引擎，必须经 `raster-io` 封装库调用，禁止业务代码散落 `gdal.Open` 与硬编码投影参数。"
+  - path: architecture/third-party-usage/kafka.md
+    title: "Kafka 封装与使用约束"
+    tags: [architecture, third-party, kafka]
+    status: stable
+    summary: "一句话：Kafka 是覆盖预测任务的异步派发与状态事件总线，所有生产/消费必须经 `task-messaging` 封装层，消息体一律 Avro + Schema Registry，禁止业务方自管裸 `KafkaProducer`。"
+  - path: architecture/third-party-usage/postgis.md
+    title: "PostGIS 封装与使用约束"
+    tags: [architecture, third-party, postgis]
+    status: stable
+    summary: "一句话：PostGIS 是工程矢量数据（站点、小区、扇区、规划区域、路测轨迹）的唯一权威存储，所有空间读写必须经 `geo-data-service` 的封装层，禁止业务方拼裸 SQL 直连。"
+  - path: architecture/third-party-usage/redis.md
+    title: "Redis 封装与使用约束"
+    tags: [architecture, third-party, redis]
+    status: stable
+    summary: "一句话：Redis 用于覆盖计算任务状态机、热点数据缓存与分布式锁，是易失缓存层而非权威存储，所有访问经 `cache-service` 封装，必须显式 TTL、禁止当数据库用。"
+  - path: architecture/third-party-usage/spark.md
+    title: "Spark 封装与使用约束"
+    tags: [architecture, third-party, spark]
+    status: stable
+    summary: "一句话：Spark 是大范围覆盖预测的分布式计算调度框架，按网格分块并行调用 C++ 计算内核，所有作业经 `coverage-compute` 封装提交，禁止业务直接写散乱 RDD/收集大栅格回 Driver。"
+  - path: decisions/0001-example-decision.md
+    title: "0001. 采用 docs 渐进式披露文档体系"
+    tags: [adr, docs]
+    status: accepted
+    summary: "示例 ADR（占位，演示编号与结构）。落地真实决策时替换本文内容。"
+  - path: decisions/0002-propagation-engine-selection.md
+    title: "0002. 传播模型计算引擎选型"
+    tags: [adr, propagation, cpp, engine]
+    status: accepted
+    summary: ""
+  - path: decisions/0003-coordinate-system-standard.md
+    title: "0003. 坐标系标准统一"
+    tags: [adr, gis, crs, projection]
+    status: accepted
+    summary: ""
+  - path: decisions/0004-coverage-raster-storage.md
+    title: "0004. 覆盖预测结果存储"
+    tags: [adr, raster, geotiff, storage, tiles]
+    status: accepted
+    summary: ""
+  - path: decisions/0005-distributed-compute-framework.md
+    title: "0005. 覆盖预测分布式计算框架选型"
+    tags: [adr, spark, kubernetes, distributed-compute]
+    status: accepted
+    summary: ""
+  - path: decisions/0006-engineering-data-store.md
+    title: "0006. 工程矢量数据存储"
+    tags: [adr, postgis, vector, storage]
+    status: accepted
+    summary: ""
+  - path: domain/capacity-planning/expansion-trigger.md
+    title: "扩容触发与策略"
+    tags: [domain, capacity-planning]
+    status: stable
+    summary: ""
+  - path: domain/capacity-planning/overview.md
+    title: "容量规划 概述"
+    tags: [domain, capacity-planning]
+    status: stable
+    summary: ""
+  - path: domain/capacity-planning/prb-utilization.md
+    title: "PRB 利用率与负载"
+    tags: [domain, capacity-planning]
+    status: stable
+    summary: ""
+  - path: domain/capacity-planning/traffic-model.md
+    title: "话务模型"
+    tags: [domain, capacity-planning]
+    status: stable
+    summary: ""
+  - path: domain/capacity-planning/user-throughput-estimation.md
+    title: "用户数与吞吐估算"
+    tags: [domain, capacity-planning]
+    status: stable
+    summary: ""
+  - path: domain/coverage-planning/coverage-metrics.md
+    title: "RSRP/RSRQ/SINR 指标定义"
+    tags: [domain, coverage-planning]
+    status: stable
+    summary: ""
+  - path: domain/coverage-planning/indoor-outdoor.md
+    title: "室内外覆盖策略"
+    tags: [domain, coverage-planning]
+    status: stable
+    summary: ""
+  - path: domain/coverage-planning/overview.md
+    title: "覆盖规划 概述"
+    tags: [domain, coverage-planning]
+    status: stable
+    summary: ""
+  - path: domain/coverage-planning/prediction-workflow.md
+    title: "覆盖预测流程"
+    tags: [domain, coverage-planning]
+    status: stable
+    summary: ""
+  - path: domain/coverage-planning/weak-overlap-coverage.md
+    title: "弱覆盖与重叠覆盖识别"
+    tags: [domain, coverage-planning]
+    status: stable
+    summary: ""
+  - path: domain/frequency-pci-neighbor/frequency-reuse.md
+    title: "频率复用与规划"
+    tags: [domain, frequency-pci-neighbor]
+    status: stable
+    summary: ""
+  - path: domain/frequency-pci-neighbor/neighbor-planning.md
+    title: "邻区规划"
+    tags: [domain, frequency-pci-neighbor]
+    status: stable
+    summary: ""
+  - path: domain/frequency-pci-neighbor/overview.md
+    title: "频率/PCI/邻区规划 概述"
+    tags: [domain, frequency-pci-neighbor]
+    status: stable
+    summary: ""
+  - path: domain/frequency-pci-neighbor/pci-planning.md
+    title: "'PCI 规划:冲突/混淆/MOD3'"
+    tags: [domain, frequency-pci-neighbor]
+    status: stable
+    summary: ""
+  - path: domain/frequency-pci-neighbor/prach-planning.md
+    title: "PRACH 根序列规划"
+    tags: [domain, frequency-pci-neighbor]
+    status: stable
+    summary: ""
+  - path: domain/result-submission/baseline-versioning.md
+    title: "基线冻结与版本号"
+    tags: [domain, result-submission]
+    status: stable
+    summary: ""
+  - path: domain/result-submission/overview.md
+    title: "规划成果提交与审批 概述"
+    tags: [domain, result-submission]
+    status: stable
+    summary: ""
+  - path: domain/result-submission/review-approval.md
+    title: "审批规则与驳回回退"
+    tags: [domain, result-submission]
+    status: stable
+    summary: ""
+  - path: domain/result-submission/submission-workflow.md
+    title: "提交流程与状态机"
+    tags: [domain, result-submission]
+    status: stable
+    summary: ""
+  - path: domain/site-planning/antenna-config.md
+    title: "天线方位角/下倾角/挂高配置"
+    tags: [domain, site-planning]
+    status: stable
+    summary: ""
+  - path: domain/site-planning/colocation-strategy.md
+    title: "共址 vs 新建策略"
+    tags: [domain, site-planning]
+    status: stable
+    summary: ""
+  - path: domain/site-planning/deliverables.md
+    title: "规划成果交付物"
+    tags: [domain, site-planning]
+    status: stable
+    summary: ""
+  - path: domain/site-planning/overview.md
+    title: "站点规划 概述"
+    tags: [domain, site-planning]
+    status: stable
+    summary: ""
+  - path: domain/site-planning/site-selection.md
+    title: "站址选择与评估"
+    tags: [domain, site-planning]
+    status: stable
+    summary: ""
+  - path: engineering/build-deploy/overview.md
+    title: "构建与部署总览"
+    tags: [engineering, build, deploy]
+    status: stable
+    summary: ""
+  - path: engineering/compute-task-scheduling.md
+    title: "覆盖预测任务调度与并行"
+    tags: [engineering, scheduling]
+    status: stable
+    summary: ""
+  - path: engineering/debug-coverage-mismatch.md
+    title: "覆盖预测结果与路测不符的排查方法"
+    tags: [engineering, debug]
+    status: stable
+    summary: ""
+  - path: engineering/large-raster-compute-perf.md
+    title: "大栅格覆盖计算性能调优"
+    tags: [engineering, performance]
+    status: stable
+    summary: ""
+  - path: engineering/map-service-deploy.md
+    title: "地图瓦片服务部署与缓存"
+    tags: [engineering, deploy]
+    status: stable
+    summary: ""
+  - path: ipd/projects/2024Q4-site-planning-v1.0/develop/api-spec/site-planning-spec.md
+    title: "站点规划 接口规格（项目期）"
+    tags: [api, spec]
+    status: stable
+    summary: "一句话：站点规划工具对外提供的任务提交、状态查询、微调重算与成果导出四个接口契约。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/develop/ar/site-planning-ar.md
+    title: "站点规划 需求与特性规格（AR）"
+    tags: [ar, requirement, feature]
+    status: stable
+    summary: "一句话：把\"自动选址、共址分析、天线配置建议、成果导出\"四个特性的输入、输出与业务流程逐一落到实现模块，使需求可直达代码。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/plan/prd.md
+    title: "站点规划工具 v1.0 PRD"
+    tags: [prd]
+    status: stable
+    summary: "一句话：用自动化选址替代人工反复试摆，让规划工程师在分钟级内得到覆盖达标、优先共址、工参可落地的站址方案。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/plan/sdd.md
+    title: "站点规划工具 v1.0 总体设计"
+    tags: [sdd, design]
+    status: stable
+    summary: "一句话：以\"候选点评估 → 覆盖加权集合覆盖求解 → 共址加权 → 工参建议 → 成果导出\"的流水线实现自动选址，用贪心加局部搜索在分钟级内逼近最优布局。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/plan/test-strategy.md
+    title: "站点规划工具 v1.0 测试策略"
+    tags: [test, strategy]
+    status: stable
+    summary: "一句话：用真实网格数据集回归选址质量与共址命中，用阶梯压测验证分钟级出方案，用故障注入验证长任务可恢复。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/verify/performance-test.md
+    title: "站点规划工具 v1.0 性能测试报告"
+    tags: [test, performance]
+    status: stable
+    summary: "一句话：单网格选址、微调重算与并发任务三项性能指标实测均达标，最大规模网格 3 分 42 秒出方案。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/verify/reliability-test.md
+    title: "站点规划工具 v1.0 可靠性测试报告"
+    tags: [test, reliability]
+    status: stable
+    summary: "一句话：worker 宕机/重启、队列抖动、资源库快照缺失等故障场景均按预期续算或降级，24h 长稳无丢任务、无脏结果、无内存泄漏。"
+  - path: ipd/projects/2024Q4-site-planning-v1.0/verify/system-test.md
+    title: "站点规划工具 v1.0 系统测试报告"
+    tags: [test, system]
+    status: stable
+    summary: "一句话：三组真实网格数据集下，自动选址覆盖率、共址比例、工参建议与成果导出全部达标，P0/P1 用例通过。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/develop/api-spec/coverage-prediction-spec.md
+    title: "覆盖预测任务 接口规格（项目期）"
+    tags: [api, spec]
+    status: stable
+    summary: "一句话：覆盖预测引擎 v2.0 对外的任务创建/查询/取消/结果拉取 REST 接口契约。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/develop/ar/coverage-prediction-ar.md
+    title: "覆盖预测引擎 需求与特性规格（AR）"
+    tags: [ar, requirement, feature]
+    status: stable
+    summary: "一句话：把覆盖预测 v2.0 拆为分布式调度、射线追踪传播、瓦片化存储三大特性，并给出每个特性的输入输出、业务流程与实现模块映射。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/plan/prd.md
+    title: "5G 覆盖预测引擎 v2.0 PRD"
+    tags: [prd]
+    status: stable
+    summary: "一句话：交付一套高精度、可水平扩展的 5G 覆盖预测引擎，让网规工程师在城市级规划场景下既算得准、又算得快。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/plan/sdd.md
+    title: "5G 覆盖预测引擎 v2.0 总体设计"
+    tags: [sdd, design]
+    status: stable
+    summary: "一句话：以 Spark on K8s 把覆盖预测拆成栅格分片并行计算，每个分片用射线追踪内核求解传播损耗，结果按瓦片写入对象存储，实现高精度、可水平扩展、可复现的城市级覆盖预测。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/plan/test-strategy.md
+    title: "5G 覆盖预测引擎 v2.0 测试策略"
+    tags: [test, strategy]
+    status: stable
+    summary: "一句话：围绕\"算得准、算得快、扛得住\"三条主线验证引擎，精度对标路测、吞吐对标 PRD 指标、可靠性对标分布式故障场景。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/verify/performance-test.md
+    title: "5G 覆盖预测引擎 v2.0 性能测试报告"
+    tags: [test, performance]
+    status: stable
+    summary: "一句话：吞吐、端到端时延、扩展线性度、瓦片读取与城区精度全部达标。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/verify/reliability-test.md
+    title: "5G 覆盖预测引擎 v2.0 可靠性测试报告"
+    tags: [test, reliability]
+    status: stable
+    summary: "一句话：分布式故障注入与 72h 长稳验证全部通过，断点续算不丢分片、任务成功率达标、结果可复现。"
+  - path: ipd/projects/2025Q1-coverage-prediction-v2.0/verify/system-test.md
+    title: "5G 覆盖预测引擎 v2.0 系统测试报告"
+    tags: [test, system]
+    status: stable
+    summary: "一句话：覆盖预测全链路功能与精度落区的系统测试执行结果——P0/P1 用例全通过。"
+  - path: playbooks/add-api/restful.md
+    title: "新增 RESTful 接口"
+    tags: [api, playbook]
+    status: draft
+    summary: "一句话：从零新增一个 RESTful 接口的标准步骤。（填好后删除本引用块）"
+  - path: playbooks/add-coverage-metric/overview.md
+    title: "新增覆盖指标套路"
+    tags: [playbook]
+    status: stable
+    summary: "一句话：在覆盖预测里新增一个 KPI 指标，从领域口径定义、计算内核出值、结果栅格/统计落盘、API 暴露到前端展示全链路接入。"
+  - path: playbooks/add-propagation-model/overview.md
+    title: "新增传播模型套路"
+    tags: [playbook]
+    status: stable
+    summary: "一句话：从实现 C++ 模型插件、注册到内核、配置频段路由、补文档到 CW 路测校正，把一个新传播模型完整接入覆盖预测内核。"
+  - path: playbooks/config-adaptation/overview.md
+    title: "配置适配套路"
+    tags: [config, playbook]
+    status: draft
+    summary: "一句话：新增 / 适配一项配置的标准步骤。（填好后删除本引用块）"
+  - path: playbooks/import-omc-params/overview.md
+    title: "导入现网工参套路"
+    tags: [playbook]
+    status: stable
+    summary: "一句话：对接 OMC 北向接口拉取现网站点/小区工参，经字段映射、增量同步、落库 PostGIS 到入库后校验，把现网真实工参作为规划基线接入平台。"
+  - path: rules/code-review.md
+    title: "代码评审规范"
+    tags: [rules, review]
+    status: stable
+    summary: ""
+  - path: rules/coding-style.md
+    title: "编码风格"
+    tags: [rules, coding-style]
+    status: stable
+    summary: ""
+  - path: rules/commit-message.md
+    title: "提交信息规范"
+    tags: [rules, git, commit]
+    status: stable
+    summary: ""
+  - path: rules/git-workflow.md
+    title: "git 协作流程"
+    tags: [rules, git]
+    status: stable
+    summary: ""
+  - path: rules/naming.md
+    title: "命名规范"
+    tags: [rules, naming]
+    status: stable
+    summary: ""
+  - path: rules/security.md
+    title: "安全规范"
+    tags: [rules, security]
+    status: stable
+    summary: ""
+  - path: rules/testing.md
+    title: "测试规范"
+    tags: [rules, testing]
+    status: stable
+    summary: ""

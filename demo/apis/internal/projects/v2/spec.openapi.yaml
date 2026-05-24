@@ -1,0 +1,189 @@
+# projects v2 接口契约（OpenAPI）
+# 当前生效版本。
+openapi: 3.0.3
+info:
+  title: RAN 规划工程管理 API
+  version: "2.0"
+  description: >-
+    管理无线网络规划工程（RAN Planning Project）：创建、查询、克隆、删除工程；工程包含规划区域、
+    制式(LTE/NR)与坐标系。v2 相对 v1：分页改 cursor；proj_type 重命名为 radio_tech 且大写；
+    coord_sys 收敛为 EPSG 枚举；新增克隆与批量删除。
+servers:
+  - url: https://api.internal.rannet/planning/projects
+paths:
+  /projects:
+    get:
+      summary: 游标分页查询规划工程列表（cursor 分页）
+      parameters:
+        - name: cursor
+          in: query
+          description: 上一页返回的 next_cursor；首页不传
+          schema: { type: string }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+        - name: radio_tech
+          in: query
+          description: 按制式过滤
+          schema: { type: string, enum: [LTE, NR] }
+      responses:
+        "200":
+          description: 工程游标分页列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ProjectList" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+    post:
+      summary: 创建规划工程
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectCreate" }
+      responses:
+        "201":
+          description: 已创建
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects/{project_id}:
+    get:
+      summary: 查询单个工程详情
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 工程详情
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      summary: 删除单个工程
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: 已删除 }
+        "404": { $ref: "#/components/responses/NotFound" }
+  /projects/{project_id}/clone:
+    post:
+      summary: 克隆工程（含站点/小区配置，不含覆盖预测结果）
+      parameters:
+        - name: project_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ProjectCloneRequest" }
+      responses:
+        "201":
+          description: 克隆完成，返回新工程
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Project" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "409": { $ref: "#/components/responses/Conflict" }
+  /projects:batchDelete:
+    post:
+      summary: 批量删除工程
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/BatchDeleteRequest" }
+      responses:
+        "200":
+          description: 批量删除结果
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/BatchDeleteResult" }
+        "400": { $ref: "#/components/responses/BadRequest" }
+components:
+  schemas:
+    Project:
+      type: object
+      properties:
+        project_id: { type: string, example: "proj_000123" }
+        name: { type: string, example: "深圳南山外场试点" }
+        region: { type: string, description: 规划区域名称, example: "深圳市南山区" }
+        radio_tech:
+          type: string
+          description: 制式（v1 字段名 proj_type，值为小写）
+          enum: [LTE, NR]
+          example: "NR"
+        coord_sys:
+          type: string
+          description: 坐标系 EPSG 编码（v1 为自由字符串）
+          enum: ["EPSG:4326", "EPSG:3857", "EPSG:4490"]
+          example: "EPSG:4326"
+        site_count: { type: integer, description: 工程内站点数, example: 128 }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    ProjectCreate:
+      type: object
+      required: [name, region, radio_tech]
+      properties:
+        name: { type: string }
+        region: { type: string }
+        radio_tech: { type: string, enum: [LTE, NR] }
+        coord_sys:
+          type: string
+          enum: ["EPSG:4326", "EPSG:3857", "EPSG:4490"]
+          default: "EPSG:4326"
+    ProjectCloneRequest:
+      type: object
+      required: [new_name]
+      properties:
+        new_name: { type: string, description: 新工程名称 }
+        include_sites: { type: boolean, default: true, description: 是否复制站点/小区配置 }
+    BatchDeleteRequest:
+      type: object
+      required: [project_ids]
+      properties:
+        project_ids:
+          type: array
+          items: { type: string }
+          minItems: 1
+          maxItems: 200
+    BatchDeleteResult:
+      type: object
+      properties:
+        deleted:
+          type: array
+          items: { type: string }
+        not_found:
+          type: array
+          items: { type: string }
+    ProjectList:
+      type: object
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Project" }
+        next_cursor:
+          type: string
+          nullable: true
+          description: 下一页游标；为 null 表示已到末页
+          example: "eyJvZmZzZXQiOjIwfQ=="
+    Error:
+      type: object
+      properties:
+        code: { type: string, example: "INVALID_PARAM" }
+        message: { type: string }
+  responses:
+    BadRequest:   { description: 参数非法,   content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Unauthorized: { description: 未认证/无权, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    NotFound:     { description: 资源不存在, content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }
+    Conflict:     { description: 资源冲突,   content: { application/json: { schema: { $ref: "#/components/schemas/Error" } } } }

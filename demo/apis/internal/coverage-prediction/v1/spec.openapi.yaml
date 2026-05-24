@@ -1,0 +1,120 @@
+# coverage-prediction v1 接口契约（OpenAPI）
+# 兼容期版本：仅维护、不加新特性；新特性进 v2/。结构与 v2 一致，便于对比迁移。
+openapi: 3.0.3
+info:
+  title: RAN 覆盖预测任务 API
+  version: "1.0"
+  description: 提交无线覆盖预测（RSRP/SINR）任务、查询任务状态、获取预测结果（栅格 URL 与统计）。
+servers:
+  - url: https://api.internal.rannet/planning/coverage
+paths:
+  /jobs:
+    get:
+      summary: 分页查询预测任务列表（page/size 分页）
+      parameters:
+        - name: project_id
+          in: query
+          required: true
+          schema: { type: string }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+      responses:
+        "200":
+          description: 任务分页列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JobList" }
+        "400": { description: 参数非法 }
+        "401": { description: 未认证/无权 }
+    post:
+      summary: 提交覆盖预测任务
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/JobCreate" }
+      responses:
+        "202":
+          description: 已受理，任务进入队列
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Job" }
+        "400": { description: 参数非法 }
+  /jobs/{job_id}:
+    get:
+      summary: 查询任务状态
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 任务状态
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Job" }
+        "404": { description: 任务不存在 }
+  /jobs/{job_id}/result:
+    get:
+      summary: 获取预测结果（栅格 URL 与统计，单端点）
+      parameters:
+        - name: job_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 预测结果
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/JobResult" }
+        "404": { description: 任务不存在 }
+        "409": { description: 任务尚未完成，结果不可用 }
+components:
+  schemas:
+    Job:
+      type: object
+      properties:
+        job_id: { type: string, example: "job_0001" }
+        project_id: { type: string, example: "proj_000123" }
+        metric:
+          type: string
+          description: 预测指标
+          enum: [rsrp, sinr]
+          example: "rsrp"
+        resolution_m: { type: integer, description: 栅格分辨率(米), example: 50 }
+        status:
+          type: string
+          description: 任务状态（v1 中文；v2 改为枚举大写英文）
+          enum: ["排队中", "运行中", "完成", "失败"]
+          example: "运行中"
+        created_at: { type: string, format: date-time }
+    JobCreate:
+      type: object
+      required: [project_id, metric]
+      properties:
+        project_id: { type: string }
+        metric: { type: string, enum: [rsrp, sinr] }
+        resolution_m: { type: integer, default: 50 }
+    JobResult:
+      type: object
+      description: v1 单端点同时返回栅格 URL 与统计（v2 拆分为两个端点）
+      properties:
+        job_id: { type: string }
+        raster_url: { type: string, description: 结果栅格下载地址(GeoTIFF) }
+        coverage_rate: { type: number, description: 覆盖率(0..1) }
+        mean_rsrp_dbm: { type: number }
+    JobList:
+      type: object
+      properties:
+        total: { type: integer, example: 12 }
+        page: { type: integer, example: 1 }
+        size: { type: integer, example: 20 }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Job" }

@@ -1,0 +1,27 @@
+# <api> v1 接口契约（OpenAPI 骨架·模板）
+# 兼容期版本：仅维护、不加新特性；新特性进 v2/。结构与 v2 一致，便于对比迁移。
+openapi: 3.0.3
+info:
+  title: <api> API
+  version: "1.0"
+  description: <一句话：本 API 做什么>
+servers:
+  - url: https://<host>/<api>
+paths:
+  /<resource>:
+    get:
+      summary: <用途>
+      responses:
+        "200":
+          description: <说明>
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/<Resource>" }
+        "400": { description: 参数非法 }
+components:
+  schemas:
+    <Resource>:
+      type: object
+      properties:
+        id: { type: string }
+        # <v1 字段；与 v2 的差异在 ../CHANGELOG.md 记录>

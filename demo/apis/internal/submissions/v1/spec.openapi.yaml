@@ -1,0 +1,194 @@
+# submissions v1 接口契约（OpenAPI）
+# 兼容期版本：仅维护、不加新特性；新特性进 v2/。结构与 v2 一致，便于对比迁移。
+openapi: 3.0.3
+info:
+  title: RAN 规划成果提交单 API
+  version: "1.0"
+  description: 管理规划成果提交单（Submission）：基于规划工程创建提交单并进入审批流（审批/驳回/撤回）。v1 为兼容期版本，状态为中文枚举，审批与驳回合并于单一 review 端点。
+servers:
+  - url: https://api.internal.rannet/planning/submissions
+paths:
+  /submissions:
+    get:
+      summary: 分页查询提交单列表（page/size 分页）
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, default: 1, minimum: 1 }
+        - name: size
+          in: query
+          schema: { type: integer, default: 20, minimum: 1, maximum: 100 }
+        - name: status
+          in: query
+          description: 按状态过滤（中文枚举）
+          schema: { type: string, enum: [待审批, 审批中, 已通过, 已驳回, 已撤回] }
+        - name: project_id
+          in: query
+          description: 按规划工程过滤
+          schema: { type: string }
+        - name: submitter
+          in: query
+          description: 按提交人过滤
+          schema: { type: string }
+      responses:
+        "200":
+          description: 提交单分页列表
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SubmissionList" }
+        "400": { description: 参数非法 }
+        "401": { description: 未认证/无权 }
+    post:
+      summary: 基于规划工程创建提交单
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/SubmissionCreate" }
+      responses:
+        "201":
+          description: 已创建，进入待审批状态
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "400": { description: 参数非法 }
+        "401": { description: 未认证/无权 }
+        "404": { description: 引用的规划工程不存在 }
+        "409": { description: 该工程已存在未结束的提交单 }
+        "422": { description: 工程内容未通过校验，不可提交 }
+  /submissions/{submission_id}:
+    get:
+      summary: 查询提交单详情（含审批记录）
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: 提交单详情
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { description: 未认证/无权 }
+        "404": { description: 提交单不存在 }
+  /submissions/{submission_id}/review:
+    post:
+      summary: 审批提交单（通过或驳回，由 action 区分）
+      description: v1 将通过/驳回合并到单一端点，由请求体 action 字段区分；v2 已拆分为 approve/reject 两个端点。
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReviewAction" }
+      responses:
+        "200":
+          description: 审批完成，返回更新后的提交单
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "400": { description: 参数非法（action 取值非法） }
+        "401": { description: 未认证/无权（非指定审批人） }
+        "404": { description: 提交单不存在 }
+        "409": { description: 当前状态不允许审批（如已通过/已驳回/已撤回） }
+        "422": { description: 驳回缺少审批意见 }
+  /submissions/{submission_id}/withdraw:
+    post:
+      summary: 提交人撤回提交单
+      parameters:
+        - name: submission_id
+          in: path
+          required: true
+          schema: { type: string }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WithdrawRequest" }
+      responses:
+        "200":
+          description: 已撤回，返回更新后的提交单
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Submission" }
+        "401": { description: 未认证/无权（非提交人） }
+        "404": { description: 提交单不存在 }
+        "409": { description: 当前状态不允许撤回（如已通过/已驳回） }
+components:
+  schemas:
+    Submission:
+      type: object
+      properties:
+        submission_id: { type: string, example: "sub_000777" }
+        project_id: { type: string, description: 关联的规划工程, example: "proj_000123" }
+        title: { type: string, example: "深圳南山外场试点-初版规划提交" }
+        remark: { type: string, description: 提交备注, example: "完成 RF 参数与邻区规划，待审批" }
+        status:
+          type: string
+          description: 提交单状态（v1 中文枚举；v2 改为英文 7 态枚举）
+          enum: [待审批, 审批中, 已通过, 已驳回, 已撤回]
+          example: "待审批"
+        submitter: { type: string, description: 提交人工号/账号, example: "u_zhangsan" }
+        reviewers:
+          type: array
+          description: 指定审批人列表
+          items: { type: string }
+          example: ["u_lisi", "u_wangwu"]
+        review_records:
+          type: array
+          description: 审批记录（按时间正序）
+          items: { $ref: "#/components/schemas/ReviewRecord" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SubmissionCreate:
+      type: object
+      required: [project_id, title]
+      properties:
+        project_id: { type: string, description: 用于创建提交单的规划工程 ID }
+        title: { type: string }
+        remark: { type: string, description: 提交备注（可选） }
+        reviewers:
+          type: array
+          description: 指定审批人（可选，缺省按区域默认审批人）
+          items: { type: string }
+    ReviewAction:
+      type: object
+      required: [action]
+      properties:
+        action:
+          type: string
+          description: 审批动作；reject 时 comment 必填
+          enum: [approve, reject]
+          example: "approve"
+        comment:
+          type: string
+          description: 审批意见（驳回时必填）
+          example: "邻区漏配，请补充后重新提交"
+    ReviewRecord:
+      type: object
+      properties:
+        reviewer: { type: string, example: "u_lisi" }
+        action:
+          type: string
+          enum: [approve, reject]
+          example: "approve"
+        comment: { type: string, example: "RF 参数合理，准予通过" }
+        reviewed_at: { type: string, format: date-time }
+    WithdrawRequest:
+      type: object
+      properties:
+        reason: { type: string, description: 撤回原因（可选）, example: "发现站点高度数据有误，撤回修正" }
+    SubmissionList:
+      type: object
+      properties:
+        total: { type: integer, example: 42 }
+        page: { type: integer, example: 1 }
+        size: { type: integer, example: 20 }
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Submission" }
